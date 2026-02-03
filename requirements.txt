@@ -1,0 +1,28 @@
+# Astro Runtime includes the following pre-installed providers packages: https://www.astronomer.io/docs/astro/runtime-image-architecture#provider-packages
+# Airflow Providers - let them resolve compatible versions together
+apache-airflow-providers-amazon
+apache-airflow-providers-common-sql
+apache-airflow-providers-http
+apache-airflow-providers-smtp
+apache-airflow-providers-snowflake
+apache-airflow-providers-standard
+
+# AWS SDK - remove pins to avoid conflicts with providers-amazon
+boto3
+botocore
+s3fs
+
+# Data processing
+jsonpath-ng==1.7.0
+pandas==2.1.4
+numpy==1.26.4
+pandera==0.24.0
+
+# Snowflake
+snowflake-connector-python==3.15.0
+snowflake-sqlalchemy==1.7.5
+
+# SQLAlchemy
+SQLAlchemy==1.4.54
+SQLAlchemy-Utils==0.41.2
+SQLAlchemy-JSONField==1.0.2

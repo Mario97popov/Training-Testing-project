@@ -1,0 +1,7 @@
+aws_conn_id: aws_conn_id
+
+s3:
+  bucket: data-wharehouse-course-1
+  folder: Study/
+  output_folder: Outputs
+  analytics: Analytics
