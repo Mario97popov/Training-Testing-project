@@ -2,6 +2,7 @@ import pandas as pd
 
 from include.validations.enrich_schema import validate_output_enrich_schema
 from include.validations.hourly_sales_schema import validate_output_hourly_sales_trend_schema
+from include.validations.product_sales_schema import validate_product_sales_schema
 from include.validations.product_schema import validate_input_products_schema, validate_output_products_schema
 from include.validations.sales_schema import validate_input_sales_schema, validate_output_sales_schema
 
@@ -48,3 +49,15 @@ def hourly_sales_trend(enriched_df: pd.DataFrame) -> pd.DataFrame:
     idx = agg.groupby(["region", "category"])["hourly_sales_trend"].idxmax()
     peaks = agg.loc[idx].reset_index(drop=True)
     return validate_output_hourly_sales_trend_schema(peaks)
+
+def product_sales_ranking_with_brand(enriched_df: pd.DataFrame) -> pd.DataFrame:
+    summary = (enriched_df.groupby(["product_id", "category", "brand", "rating"], as_index=False)
+               .agg(revenue=("total_sales", "sum"), sales_count=("quantity", "sum")))
+
+    summary["value_bucket"] = pd.qcut(
+        summary["revenue"],
+        q=[0, 0.2, 0.8, 1],
+        labels=["Low", "Medium", "High"],
+    )
+    return validate_product_sales_schema(summary)
+
