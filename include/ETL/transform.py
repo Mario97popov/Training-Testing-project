@@ -1,10 +1,10 @@
 import pandas as pd
 
 from include.validations.enrich_schema import validate_output_enrich_schema
-from include.validations.hourly_sales_schema import validate_output_hourly_sales_trend_schema
 from include.validations.product_sales_schema import validate_product_sales_schema
 from include.validations.product_schema import validate_input_products_schema, validate_output_products_schema
 from include.validations.sales_schema import validate_input_sales_schema, validate_output_sales_schema
+from include.validations.seasonal_sales_pattern import validate_seasonal_sales_pattern_schema
 
 
 def transform_sales_data(sales_df: pd.DataFrame) -> pd.DataFrame:
@@ -61,3 +61,10 @@ def product_sales_ranking_with_brand(enriched_df: pd.DataFrame) -> pd.DataFrame:
     )
     return validate_product_sales_schema(summary)
 
+
+def seasonal_sales_pattern(enriched_df: pd.DataFrame) -> pd.DataFrame:
+    enriched_df["timestamp"] = pd.to_datetime(enriched_df["timestamp"], errors="coerce")
+    enriched_df["quarter"] = enriched_df["timestamp"].dt.to_period("Q").astype(str)
+    seasonal_patterns = enriched_df.groupby(["quarter", "category"], as_index=False).agg(total_sales=("total_sales", "sum"))
+
+    return validate_seasonal_sales_pattern_schema(seasonal_patterns)
